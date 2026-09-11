@@ -19,7 +19,7 @@ The remaining 60 keys are empty and are the reserve for future categories.
 
 ## Why these six have a layer of their own
 
-They are compose modifiers – each one opens a branch of the [compose tree](Compose) that derives characters rather than storing them. 𝔵 reaches 1021 mathematical alphanumeric characters, ⓧ reaches 264 enclosed ones, ˣ and ₓ together reach 107 raised and lowered ones. Six keys stand in for roughly 1400 characters that no layer could hold.
+They are compose modifiers – each one opens a branch of the [compose tree](Compose) that derives characters rather than storing them. 𝔵 reaches 1047 mathematical alphanumeric characters (and 26 `\mathcal{}` macros for KaTeX fields), ⓧ reaches 264 enclosed ones, ˣ and ₓ together reach 107 raised and lowered ones. Six keys stand in for roughly 1400 characters that no layer could hold.
 
 Before this layer existed, all four of the older modifiers sat on one key – the `^` key – on four different layers: ↻ on layer 3, ˣ on 7, ₓ on 8, ˞ on 11. Three of the four were behind a lock, which meant that typing a superscript 2 took four actions: lock maths, `Mod3+^`, `2`, unlock. The characters were available; the grip was not.
 

@@ -37,7 +37,7 @@ Six modifiers, all on [layer 21](Layer-21-Compose-Modifiers):
 | ˣ | superscript | 70 characters |
 | ₓ | subscript | 37 characters |
 | ⓧ | enclosure | 264 characters |
-| 𝔵 | font variant | 1021 characters |
+| 𝔵 | font variant | 1047 characters + 26 LaTeX macros |
 | ↻ | rotation | inherited sequences |
 | ˞ | retroflex hook | inherited sequences |
 
@@ -63,7 +63,7 @@ Complete for what Unicode has: 70 raised characters, 37 lowered.
 
 > After 𝔵 comes a family letter, then the base. Capitalising the family letter means bold. A `/` before the base means italic.
 
-Six families: `a` antiqua, `s` script, `r` fraktur, `d` double-struck, `l` sans-serif (*serifenlos*), `m` monospace.
+Six families: `a` antiqua, `s` script, `r` fraktur, `d` double-struck, `l` sans-serif (*serifenlos*), `m` monospace. Plus one variant letter: `c` gives the *chancery* form of script (LaTeX `\mathcal`), capitals only, and `C` types the macro `\mathcal{…}` itself – see below.
 
 ```
 𝔵 d K      →  𝕂     double-struck
@@ -71,12 +71,18 @@ Six families: `a` antiqua, `s` script, `r` fraktur, `d` double-struck, `l` sans-
 𝔵 a / B    →  𝐵     antiqua italic
 𝔵 A / B    →  𝑩     antiqua bold italic
 𝔵 s B      →  ℬ     script
+𝔵 c B      →  ℬ︀     chancery (script + U+FE00)
+𝔵 C B      →  \mathcal{B}   the LaTeX macro, as text
 𝔵 R B      →  𝕭     fraktur bold
 ```
 
 `𝔵 a B` does not exist – that is an ordinary B.
 
-The whole table is *computed*, not typed by hand: the Mathematical Alphanumeric Symbols block is a grid of six families by four styles, and the 24 holes in it are all filled from *Letterlike Symbols*. 1021 entries.
+The whole table is *computed*, not typed by hand: the Mathematical Alphanumeric Symbols block is a grid of six families by four styles, and the 24 holes in it are all filled from *Letterlike Symbols*. 1047 characters, plus the 26 macro lines under `C`.
+
+**Chancery vs. script.** Unicode has only *one* script block: whether 𝒜 looks like `\mathcal` (Latin Modern's calligraphic A) or `\mathscr` (the swashy rsfs A) is up to the font. Since Unicode 14 there are standardized variation sequences that ask the font for one or the other: `𝒜` + U+FE00 is *chancery* (`\mathcal`), `𝒜` + U+FE01 is *roundhand* (`\mathscr`). `𝔵 c A` produces the chancery pair. The selector is invisible in fonts that do not know it – you still get a plain 𝒜 – and it exists for the 26 capitals only, so there is no `𝔵 c a` – a lower-case letter right after `𝔵 c` is a key the branch does not know, and like everywhere else in the tree that aborts the sequence and types what you pressed (`𝔵ca`).
+
+**Why `C` is a macro.** KaTeX – the renderer behind most LaTeX-in-the-browser fields – shows every Unicode script letter as `\mathscr` and ignores variation selectors, so no Unicode character reaches `\mathcal` there. `𝔵 C A` therefore types the literal text `\mathcal{A}`; it is sticky like the other rows, so `𝔵 C A B` gives `\mathcal{A}\mathcal{B}`. The notation would read `C` as "bold chancery", which does not exist – this is the one deliberate exception to the capital-means-bold rule.
 
 ### Enclosures
 
